@@ -3,31 +3,28 @@ import ContactForm from "../components/ContactForm";
 
 export default function Contact() {
   return (
-    <section className="container page-section">
-      <motion.div
-        className="page-intro"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-      >
-        <span className="section-eyebrow">Contact</span>
-        <h1>Let&apos;s build something together</h1>
+    <motion.section
+      className="container page-section"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35 }}
+    >
+      <div className="page-intro">
+        <span className="section-eyebrow">04 CONTACT</span>
+        <h1>Contact</h1>
         <p className="muted-text">
-          Send a message using the form below. It is validated by FastAPI and saved
-          directly to PostgreSQL.
+          Available for immediate joining. UAE residence visa.
         </p>
-      </motion.div>
+        <p className="muted-text" style={{ marginTop: "4px" }}>
+          I usually reply within a day.
+        </p>
+      </div>
 
       <div className="contact-grid">
         <ContactForm />
 
-        <motion.aside
-          className="glass-card contact-info-card"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.1 }}
-        >
-          <h3>Direct details</h3>
+        <aside className="surface-card contact-info-card">
+          <h2>Direct links</h2>
 
           <div className="contact-detail">
             <span className="detail-label">Email</span>
@@ -42,33 +39,28 @@ export default function Contact() {
           </div>
 
           <div className="contact-detail">
-            <span className="detail-label">Location &amp; Visa</span>
-            <span>Dubai, UAE · UAE residence visa · Immediate joining</span>
+            <span className="detail-label">GitHub</span>
+            <a
+              href="https://github.com/Mohdshabil17"
+              target="_blank"
+              rel="noreferrer"
+            >
+              github.com/Mohdshabil17 ↗
+            </a>
           </div>
 
           <div className="contact-detail">
-            <span className="detail-label">Links</span>
-            <div className="tag-row">
-              <a
-                href="https://github.com/Mohdshabil17"
-                target="_blank"
-                rel="noreferrer"
-                className="tag-chip link-chip"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shabil-sheik-a466983a5"
-                target="_blank"
-                rel="noreferrer"
-                className="tag-chip link-chip"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
+            <span className="detail-label">LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/shabil-sheik-a466983a5"
+              target="_blank"
+              rel="noreferrer"
+            >
+              linkedin.com/in/shabil-sheik-a466983a5 ↗
+            </a>
           </div>
-        </motion.aside>
+        </aside>
       </div>
-    </section>
+    </motion.section>
   );
 }

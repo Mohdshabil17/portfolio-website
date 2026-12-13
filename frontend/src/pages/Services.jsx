@@ -1,30 +1,38 @@
 import { motion } from "framer-motion";
 import ServiceCard from "../components/ServiceCard";
 
-const SERVICES = [
+const EXPERTISE_ITEMS = [
   {
     title: "Frontend development",
     description:
-      "Clean, responsive interfaces built with React and modern CSS that work smoothly across desktop and mobile.",
-    tags: ["React.js", "React Router", "Responsive layouts"],
+      "Responsive user interfaces built with modern React, routing, and clean CSS.",
+    usage:
+      "Used React.js and React Router to build multi-page interfaces and dashboards in Corporate Equipment Rental Platform, Smart Parking Advisor, and EduAssess.",
+    tags: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "React Router"],
   },
   {
     title: "Backend APIs",
     description:
-      "Structured REST APIs with validation, clean data models, and token-based authentication.",
-    tags: ["FastAPI", "Node.js", "Express.js", "REST design", "JWT authentication"],
+      "REST APIs with input validation, structured data models, and JWT authentication.",
+    usage:
+      "Built REST APIs with FastAPI and JWT authentication in Corporate Equipment Rental Platform, and with Node.js and Express.js in EduAssess.",
+    tags: ["Python", "FastAPI", "Node.js", "Express.js", "JWT Authentication"],
   },
   {
     title: "Databases",
     description:
-      "Relational and document database design, querying, and persistence for full-stack applications.",
-    tags: ["PostgreSQL", "MySQL", "MongoDB"],
+      "Schema design, queries, and persistent storage across relational and document databases.",
+    usage:
+      "Used PostgreSQL with SQLAlchemy in Corporate Equipment Rental Platform, MySQL in EduAssess, and Supabase in Casa Luxe Dubai.",
+    tags: ["PostgreSQL", "MySQL", "MongoDB", "SQLAlchemy"],
   },
   {
     title: "AI agents (learning)",
     description:
-      "Exploring tool-using workflows and multi-agent pipelines built with Python and open protocols.",
-    tags: ["Model Context Protocol", "Multi-agent systems in Python"],
+      "Multi-agent pipelines and tool integration in Python using open protocols.",
+    usage:
+      "Built a 4-agent pipeline (Sensor, Analyzer, Planner, Notifier) using Python, FastAPI, and the Model Context Protocol in Smart Parking Advisor.",
+    tags: ["Python", "FastAPI", "Model Context Protocol (MCP)", "Multi-agent systems"],
   },
 ];
 
@@ -37,17 +45,16 @@ export default function Services() {
       transition={{ duration: 0.35 }}
     >
       <div className="page-intro">
-        <span className="section-eyebrow">What I do</span>
-        <h1>Services &amp; capabilities</h1>
+        <span className="section-eyebrow">01 EXPERTISE</span>
+        <h1>Expertise</h1>
         <p className="muted-text">
-          End-to-end web development from responsive React interfaces to FastAPI
-          and PostgreSQL backends.
+          Full stack web development across React front-ends and Python or Node.js back-ends.
         </p>
       </div>
 
       <div className="two-col-grid">
-        {SERVICES.map((service, index) => (
-          <ServiceCard key={service.title} {...service} index={index} />
+        {EXPERTISE_ITEMS.map((item) => (
+          <ServiceCard key={item.title} {...item} />
         ))}
       </div>
     </motion.section>

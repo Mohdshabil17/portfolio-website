@@ -24,7 +24,26 @@ const EDUCATION = [
 
 const LANGUAGES = ["English", "Hindi", "Kannada", "Malayalam"];
 
-const TOOLKIT_GROUPS = [
+const HOW_I_WORK = [
+  {
+    title: "Keep code simple",
+    detail: "Write small, readable components and functions that are easy to explain and maintain.",
+  },
+  {
+    title: "Test the API before the UI",
+    detail: "Verify database models, validation, and endpoints first so the frontend connects to reliable data.",
+  },
+  {
+    title: "Write clear commits",
+    detail: "Keep secrets out of version control and organize changes cleanly across backend and frontend.",
+  },
+  {
+    title: "Document how to run it",
+    detail: "Include environment templates and setup steps so anyone can run the project locally.",
+  },
+];
+
+const TECHNOLOGY_GROUPS = [
   {
     category: "Frontend",
     skills: [
@@ -73,42 +92,59 @@ export default function About() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
     >
-      {/* Top About Intro */}
+      {/* About me: 3 short paragraphs */}
       <div className="page-intro">
-        <span className="section-eyebrow">About</span>
-        <h1 className="about-headline">
-          Full-stack developer, growing into{" "}
-          <span className="accent-text">AI and agentic development.</span>
-        </h1>
-        <p className="about-summary">
-          Full Stack Developer with hands-on experience building responsive
-          front-ends with React.js and backend services with Node.js/Express.js.
-          Has independently built multiple full-stack projects spanning
-          FastAPI/PostgreSQL and a Python-based multi-agent system using the
-          Model Context Protocol (MCP), and is actively deepening Python and
-          AI/agentic development skills.
-        </p>
+        <span className="section-eyebrow">03 ABOUT</span>
+        <h1>About</h1>
+        <div className="about-paragraphs">
+          <p className="about-summary">
+            I am Shabil Sheikh, a Full Stack Developer based in Dubai, UAE. I
+            completed my Bachelor of Computer Applications (BCA) at Srinivas
+            University in 2026 with a CGPA of 8.29, and worked as a Full Stack
+            Development Intern at Komquest Solutions from Jan 2026 to Aug 2026.
+          </p>
+          <p className="about-summary">
+            I have built full-stack applications across React, Node.js/Express,
+            FastAPI, PostgreSQL, and MySQL, including Smart Parking Advisor,
+            Corporate Equipment Rental Platform, Casa Luxe Dubai, and EduAssess.
+          </p>
+          <p className="about-summary">
+            Right now, I am deepening my Python, FastAPI, and AI/agentic
+            development skills, including building multi-agent workflows with the
+            Model Context Protocol (MCP).
+          </p>
+        </div>
       </div>
 
-      {/* Experience Timeline */}
+      {/* How I work */}
       <section className="section-space">
-        <span className="section-eyebrow">Experience</span>
-        <h2 className="section-title">Where I&apos;ve worked</h2>
+        <h2 className="section-title">How I work</h2>
+        <div className="two-col-grid">
+          {HOW_I_WORK.map((principle) => (
+            <div key={principle.title} className="surface-card principle-card">
+              <h3>{principle.title}</h3>
+              <p className="muted-text">{principle.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section className="section-space">
+        <h2 className="section-title">Experience</h2>
         <Timeline items={EXPERIENCE} />
       </section>
 
       {/* Education & Languages */}
       <section className="section-space two-col-grid">
         <div>
-          <span className="section-eyebrow">Education</span>
-          <h2 className="section-title">Academic background</h2>
+          <h2 className="section-title">Education</h2>
           <Timeline items={EDUCATION} />
         </div>
 
         <div>
-          <span className="section-eyebrow">Languages</span>
-          <h2 className="section-title">Spoken languages</h2>
-          <div className="glass-card languages-card">
+          <h2 className="section-title">Languages</h2>
+          <div className="surface-card languages-card">
             <div className="tag-row">
               {LANGUAGES.map((lang) => (
                 <span key={lang} className="tag-chip">
@@ -116,20 +152,19 @@ export default function About() {
                 </span>
               ))}
             </div>
-            <p className="muted-text" style={{ marginTop: "1rem" }}>
-              Based in Dubai, UAE · UAE residence visa · Available for immediate joining.
+            <p className="muted-text" style={{ marginTop: "16px" }}>
+              Dubai, UAE · UAE residence visa · Immediate joining.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Grouped Toolkit Skill Pills */}
+      {/* Technologies */}
       <section className="section-space">
-        <span className="section-eyebrow">Toolkit</span>
-        <h2 className="section-title">Technologies &amp; tools</h2>
+        <h2 className="section-title">Technologies</h2>
         <div className="two-col-grid">
-          {TOOLKIT_GROUPS.map((group) => (
-            <div key={group.category} className="glass-card toolkit-card">
+          {TECHNOLOGY_GROUPS.map((group) => (
+            <div key={group.category} className="surface-card toolkit-card">
               <h3>{group.category}</h3>
               <div className="tag-row">
                 {group.skills.map((skill) => (

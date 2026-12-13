@@ -1,16 +1,17 @@
 import { motion } from "framer-motion";
 
-export default function ServiceCard({ title, description, tags, index = 0 }) {
+export default function ServiceCard({ title, description, usage, tags }) {
   return (
     <motion.div
-      className="glass-card service-card"
-      initial={{ opacity: 0, y: 20 }}
+      className="surface-card service-card"
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
+      transition={{ duration: 0.35 }}
     >
-      <h3>{title}</h3>
+      <h2>{title}</h2>
       <p>{description}</p>
+      {usage && <p className="service-usage">{usage}</p>}
       <div className="tag-row">
         {tags.map((tag) => (
           <span key={tag} className="tag-chip">

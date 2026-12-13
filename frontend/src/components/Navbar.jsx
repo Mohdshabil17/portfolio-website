@@ -24,12 +24,12 @@ export default function Navbar() {
   return (
     <header className="navbar-wrapper">
       <nav ref={navRef} className="navbar container" aria-label="Main navigation">
-        {/* Left: Brand logo with small orange dot */}
+        {/* Left: Name */}
         <Link to="/" className="nav-logo" onClick={closeMenu}>
           Shabil Sheikh<span className="orange-dot" aria-hidden="true" />
         </Link>
 
-        {/* Center: Navigation links using React Router NavLink */}
+        {/* Center: Navigation links */}
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
           <NavLink to="/" end onClick={closeMenu}>
             Home
@@ -38,7 +38,7 @@ export default function Navbar() {
             Work
           </NavLink>
           <NavLink to="/services" onClick={closeMenu}>
-            Services
+            Expertise
           </NavLink>
           <NavLink to="/about" onClick={closeMenu}>
             About
@@ -46,16 +46,16 @@ export default function Navbar() {
           <NavLink to="/contact" onClick={closeMenu}>
             Contact
           </NavLink>
-          <a href="tel:0541386769" className="mobile-phone-link" onClick={closeMenu}>
-            054-138-6769
-          </a>
+          <Link to="/contact" className="mobile-cta-link" onClick={closeMenu}>
+            Let&apos;s talk
+          </Link>
         </div>
 
-        {/* Right: Phone number pill + mobile hamburger button */}
+        {/* Right: Small "Let's talk" button + mobile hamburger button */}
         <div className="nav-actions">
-          <a href="tel:0541386769" className="phone-pill">
-            054-138-6769
-          </a>
+          <Link to="/contact" className="nav-cta-btn">
+            Let&apos;s talk
+          </Link>
           <button
             type="button"
             className="menu-toggle"

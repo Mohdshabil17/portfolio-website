@@ -9,17 +9,14 @@ export default function NotFound() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
     >
-      <div className="glass-card not-found-card">
+      <div className="surface-card not-found-card">
         <span className="section-eyebrow">404</span>
         <h1>Page not found</h1>
         <p className="muted-text">
-          The page you&apos;re looking for doesn&apos;t exist.
+          The page you&apos;re looking for does not exist.
         </p>
-        <Link to="/" className="btn-primary-pill">
-          <span>Back to Home</span>
-          <span className="btn-orange-circle" aria-hidden="true">
-            →
-          </span>
+        <Link to="/" className="btn-primary">
+          Back to Home
         </Link>
       </div>
     </motion.section>

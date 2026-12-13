@@ -42,6 +42,20 @@ export async function fetchProjects() {
 }
 
 /**
+ * Fetch a single project by id from FastAPI (GET /projects/{id}).
+ */
+export async function fetchProjectById(id) {
+  const response = await fetchWithRetry(`${API_BASE_URL}/projects/${id}`);
+  if (response.status === 404) {
+    throw new Error("Project not found");
+  }
+  if (!response.ok) {
+    throw new Error("Could not reach the server");
+  }
+  return response.json();
+}
+
+/**
  * Send a contact form submission to FastAPI (POST /contact).
  */
 export async function sendContactMessage(payload) {

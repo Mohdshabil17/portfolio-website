@@ -3,14 +3,14 @@ import { motion } from "framer-motion";
 export default function Timeline({ items }) {
   return (
     <div className="timeline">
-      {items.map((item, index) => (
+      {items.map((item) => (
         <motion.div
           key={item.title}
-          className="timeline-item glass-card"
-          initial={{ opacity: 0, y: 18 }}
+          className="timeline-item surface-card"
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, delay: index * 0.08 }}
+          transition={{ duration: 0.35 }}
         >
           <div className="timeline-header">
             <div>

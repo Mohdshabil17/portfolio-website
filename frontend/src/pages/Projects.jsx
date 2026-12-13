@@ -29,45 +29,50 @@ export default function Projects() {
       transition={{ duration: 0.35 }}
     >
       <div className="page-intro">
-        <span className="section-eyebrow">Work</span>
-        <h1>Projects loaded live from PostgreSQL</h1>
+        <span className="section-eyebrow">02 SELECTED WORK</span>
+        <h1>Projects</h1>
         <p className="muted-text">
-          Every project card below is fetched from the FastAPI backend via{" "}
-          <code>GET /projects</code>.
+          Loaded from PostgreSQL via <code>GET /projects</code>. Select a project to view details.
         </p>
       </div>
 
-      <div className="dark-section">
-        {loading && <p className="status-text light-muted">Loading projects...</p>}
+      <div className="project-list surface-card">
+        {loading && <p className="status-text muted-text">Loading projects...</p>}
 
         {error && (
           <div className="error-box">
             <p className="status-text error">{error}</p>
-            <button
-              type="button"
-              className="btn-primary-pill light-pill"
-              onClick={loadProjects}
-            >
-              <span>Retry</span>
-              <span className="btn-orange-circle" aria-hidden="true">
-                ↻
-              </span>
+            <button type="button" className="btn-primary" onClick={loadProjects}>
+              Retry
             </button>
           </div>
         )}
 
         {!loading && !error && projects.length === 0 && (
-          <p className="status-text light-muted">No projects found in the database yet.</p>
+          <p className="status-text muted-text">No projects found in the database yet.</p>
         )}
 
         {!loading && !error && projects.length > 0 && (
-          <div className="two-col-grid">
+          <div>
             {projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
         )}
       </div>
+
+      <p className="other-work-note muted-text">
+        Other work and smaller practice repositories are on{" "}
+        <a
+          href="https://github.com/Mohdshabil17"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-accent-link"
+        >
+          GitHub ↗
+        </a>
+        .
+      </p>
     </motion.section>
   );
 }

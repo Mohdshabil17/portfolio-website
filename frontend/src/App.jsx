@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import CursorGlow from "./components/CursorGlow";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
+import ProjectDetail from "./pages/ProjectDetail";
 import Services from "./pages/Services";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -25,8 +25,6 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      {/* Optional desktop cursor glow (remove this line to disable) */}
-      <CursorGlow />
 
       <div className="app-shell">
         <Navbar />
@@ -35,6 +33,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<Projects />} />
+            <Route path="/work/:id" element={<ProjectDetail />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/services" element={<Services />} />
             <Route path="/about" element={<About />} />

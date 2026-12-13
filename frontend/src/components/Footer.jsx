@@ -4,14 +4,16 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div className="footer-left">
-          <span className="nav-logo">
-            Shabil Sheikh<span className="orange-dot" aria-hidden="true" />
-          </span>
-          <p className="footer-note">Dubai, UAE · Built with React, FastAPI &amp; PostgreSQL</p>
-        </div>
+        <p className="footer-note">Shabil Sheikh · Dubai, UAE</p>
 
         <div className="footer-links">
+          <Link to="/work">Work</Link>
+          <Link to="/services">Expertise</Link>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+          <a href="/Shabil_Sheikh_CV.pdf" download="Shabil_Sheikh_CV.pdf">
+            Download CV
+          </a>
           <a
             href="https://github.com/Mohdshabil17"
             target="_blank"
@@ -27,7 +29,6 @@ export default function Footer() {
             LinkedIn
           </a>
           <a href="mailto:shabilsheikh1717@gmail.com">Email</a>
-          <Link to="/contact">Contact</Link>
         </div>
       </div>
     </footer>

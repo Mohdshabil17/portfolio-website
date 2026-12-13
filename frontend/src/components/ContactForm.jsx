@@ -38,7 +38,7 @@ export default function ContactForm() {
       await sendContactMessage(formData);
       setStatus({
         loading: false,
-        success: "Message sent! Thanks for reaching out. I'll get back to you soon.",
+        success: "Message sent. Thanks for reaching out.",
         error: "",
       });
       setFormData({ name: "", email: "", message: "" });
@@ -52,7 +52,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="glass-card contact-form" onSubmit={handleSubmit} noValidate>
+    <form className="surface-card contact-form" onSubmit={handleSubmit} noValidate>
       <div className="form-group">
         <label htmlFor="name">Name</label>
         <input
@@ -85,7 +85,7 @@ export default function ContactForm() {
           id="message"
           name="message"
           rows="5"
-          placeholder="Tell me about the role or project..."
+          placeholder="Write your message here..."
           value={formData.message}
           onChange={handleChange}
           required
@@ -95,11 +95,8 @@ export default function ContactForm() {
       {status.error && <p className="form-feedback error">{status.error}</p>}
       {status.success && <p className="form-feedback success">{status.success}</p>}
 
-      <button type="submit" className="btn-primary-pill" disabled={status.loading}>
-        <span>{status.loading ? "Sending..." : "Send message"}</span>
-        <span className="btn-orange-circle" aria-hidden="true">
-          →
-        </span>
+      <button type="submit" className="btn-primary" disabled={status.loading}>
+        {status.loading ? "Sending..." : "Send message"}
       </button>
     </form>
   );

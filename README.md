@@ -21,11 +21,10 @@ portfolio/
 ├── frontend/
 │   ├── src/
 │   │   ├── api/client.js     # Fetch helpers using VITE_API_URL
-│   │   ├── assets/           # Portrait image
-│   │   ├── components/       # Navbar, Hero, ProjectCard, ServiceCard, Timeline, ContactForm, Footer, CursorGlow
-│   │   ├── pages/            # Home, Projects, About, Contact
+│   │   ├── components/       # Navbar, Hero, ProjectCard, ServiceCard, Timeline, ContactForm, Footer
+│   │   ├── pages/            # Home, Projects, Services, About, Contact, NotFound
 │   │   ├── App.jsx           # React Router setup
-│   │   └── index.css         # CSS variables, glass cards, responsive layout
+│   │   └── index.css         # CSS variables, clean 8px layout, responsive rules
 │   ├── .env.example
 │   └── package.json
 ├── .gitignore
