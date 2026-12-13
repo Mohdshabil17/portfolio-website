@@ -47,28 +47,30 @@ const TECHNOLOGY_GROUPS = [
   {
     category: "Frontend",
     skills: [
-      "HTML5",
-      "CSS3",
-      "JavaScript (ES6+)",
       "React.js",
       "React Router",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "HTML5",
+      "CSS3",
       "Responsive Web Design",
     ],
   },
   {
     category: "Backend",
     skills: [
-      "Node.js",
-      "Express.js",
       "Python",
       "FastAPI",
+      "SQLAlchemy",
       "RESTful API Design",
       "JWT Authentication",
+      "Node.js",
+      "Express.js",
     ],
   },
   {
     category: "Databases",
-    skills: ["MongoDB", "MySQL", "PostgreSQL"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"],
   },
   {
     category: "AI / Emerging",
@@ -80,7 +82,7 @@ const TECHNOLOGY_GROUPS = [
   },
   {
     category: "Tools",
-    skills: ["Git/GitHub", "Docker", "Postman"],
+    skills: ["Git/GitHub", "Docker", "Postman", "Vercel", "Render", "Neon"],
   },
 ];
 
