@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import portraitImg from "../assets/shabil-portrait.png";
 
 export default function Hero() {
   return (
@@ -43,20 +42,13 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Center/Right: Portrait cutout (no CSS filters applied) */}
+        {/* Right column: Glass availability card */}
         <motion.div
-          className="hero-portrait-wrap"
+          className="hero-side"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.1 }}
         >
-          <img
-            src={portraitImg}
-            alt="Shabil Sheikh"
-            className="hero-portrait"
-          />
-
-          {/* Bottom-right glass availability card */}
           <div className="glass-card availability-card">
             <div className="availability-header">
               <span className="availability-dot" aria-hidden="true" />

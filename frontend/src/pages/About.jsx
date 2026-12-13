@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 import Timeline from "../components/Timeline";
-import portraitImg from "../assets/shabil-portrait.png";
 
 const EXPERIENCE = [
   {
     title: "Full Stack Development Intern",
     organization: "Komquest Solutions",
-    period: "Jan 2026 - Aug 2026",
+    period: "Jan 2026 to Aug 2026",
     points: [
       "Built and maintained responsive front-end features using HTML, CSS, JavaScript and React.js, with consistent behavior across devices.",
       "Helped debug existing code, resolve UI issues and prepare internal documentation.",
@@ -25,73 +24,70 @@ const EDUCATION = [
 
 const LANGUAGES = ["English", "Hindi", "Kannada", "Malayalam"];
 
-const TOOLKIT_SKILLS = [
-  "HTML5",
-  "CSS3",
-  "JavaScript (ES6+)",
-  "React.js",
-  "React Router",
-  "Responsive Web Design",
-  "Node.js",
-  "Express.js",
-  "Python",
-  "FastAPI",
-  "RESTful API Design",
-  "JWT Authentication",
-  "MongoDB",
-  "MySQL",
-  "PostgreSQL",
-  "Model Context Protocol (MCP)",
-  "Multi-agent system design",
-  "Git/GitHub",
-  "Docker",
-  "Postman",
+const TOOLKIT_GROUPS = [
+  {
+    category: "Frontend",
+    skills: [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "React.js",
+      "React Router",
+      "Responsive Web Design",
+    ],
+  },
+  {
+    category: "Backend",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Python",
+      "FastAPI",
+      "RESTful API Design",
+      "JWT Authentication",
+    ],
+  },
+  {
+    category: "Databases",
+    skills: ["MongoDB", "MySQL", "PostgreSQL"],
+  },
+  {
+    category: "AI / Emerging",
+    skills: [
+      "Model Context Protocol (MCP)",
+      "Multi-agent system design",
+      "Learning LLM/GenAI application development",
+    ],
+  },
+  {
+    category: "Tools",
+    skills: ["Git/GitHub", "Docker", "Postman"],
+  },
 ];
 
 export default function About() {
   return (
-    <div className="container page-section">
-      {/* Top About Hero with Portrait and Floating Chips */}
-      <div className="about-hero">
-        <motion.div
-          className="about-hero-copy"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-        >
-          <span className="section-eyebrow">About</span>
-          <h1 className="about-headline">
-            Full-stack developer, growing into{" "}
-            <span className="accent-text">AI and agentic development.</span>
-          </h1>
-          <p className="about-summary">
-            Full Stack Developer with hands-on experience building responsive
-            front-ends with React.js and backend services with Node.js/Express.js.
-            Has independently built multiple full-stack projects spanning
-            FastAPI/PostgreSQL and a Python-based multi-agent system using the
-            Model Context Protocol (MCP), and is actively deepening Python and
-            AI/agentic development skills.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="about-portrait-box"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-        >
-          <img
-            src={portraitImg}
-            alt="Shabil Sheikh"
-            className="about-portrait"
-          />
-          <span className="floating-chip chip-top-left">React</span>
-          <span className="floating-chip chip-top-right">FastAPI</span>
-          <span className="floating-chip chip-bottom-left">PostgreSQL</span>
-          <span className="floating-chip chip-bottom-right accent-chip">
-            Open to work
-          </span>
-        </motion.div>
+    <motion.div
+      className="container page-section"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35 }}
+    >
+      {/* Top About Intro */}
+      <div className="page-intro">
+        <span className="section-eyebrow">About</span>
+        <h1 className="about-headline">
+          Full-stack developer, growing into{" "}
+          <span className="accent-text">AI and agentic development.</span>
+        </h1>
+        <p className="about-summary">
+          Full Stack Developer with hands-on experience building responsive
+          front-ends with React.js and backend services with Node.js/Express.js.
+          Has independently built multiple full-stack projects spanning
+          FastAPI/PostgreSQL and a Python-based multi-agent system using the
+          Model Context Protocol (MCP), and is actively deepening Python and
+          AI/agentic development skills.
+        </p>
       </div>
 
       {/* Experience Timeline */}
@@ -127,21 +123,25 @@ export default function About() {
         </div>
       </section>
 
-      {/* Scrolling Toolkit Marquee */}
+      {/* Grouped Toolkit Skill Pills */}
       <section className="section-space">
         <span className="section-eyebrow">Toolkit</span>
         <h2 className="section-title">Technologies &amp; tools</h2>
-        <div className="marquee-wrapper glass-card">
-          <div className="marquee-track">
-            {/* Render list twice so the horizontal scroll loops seamlessly */}
-            {[...TOOLKIT_SKILLS, ...TOOLKIT_SKILLS].map((skill, idx) => (
-              <span key={`${skill}-${idx}`} className="tag-chip marquee-pill">
-                {skill}
-              </span>
-            ))}
-          </div>
+        <div className="two-col-grid">
+          {TOOLKIT_GROUPS.map((group) => (
+            <div key={group.category} className="glass-card toolkit-card">
+              <h3>{group.category}</h3>
+              <div className="tag-row">
+                {group.skills.map((skill) => (
+                  <span key={skill} className="tag-chip">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
-    </div>
+    </motion.div>
   );
 }

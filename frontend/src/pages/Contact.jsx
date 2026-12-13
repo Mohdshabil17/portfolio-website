@@ -13,7 +13,7 @@ export default function Contact() {
         <span className="section-eyebrow">Contact</span>
         <h1>Let&apos;s build something together</h1>
         <p className="muted-text">
-          Send a message using the form below — it is validated by FastAPI and saved
+          Send a message using the form below. It is validated by FastAPI and saved
           directly to PostgreSQL.
         </p>
       </motion.div>

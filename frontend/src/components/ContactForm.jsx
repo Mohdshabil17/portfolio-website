@@ -38,7 +38,7 @@ export default function ContactForm() {
       await sendContactMessage(formData);
       setStatus({
         loading: false,
-        success: "Message sent! Thanks for reaching out — I'll get back to you soon.",
+        success: "Message sent! Thanks for reaching out. I'll get back to you soon.",
         error: "",
       });
       setFormData({ name: "", email: "", message: "" });

@@ -25,7 +25,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      {/* Optional desktop cursor glow — remove this line to disable */}
+      {/* Optional desktop cursor glow (remove this line to disable) */}
       <CursorGlow />
 
       <div className="app-shell">

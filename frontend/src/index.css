@@ -20,12 +20,18 @@
   padding: 0;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -44,6 +50,7 @@ img {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
   z-index: 1;
 }
 
@@ -160,6 +167,13 @@ img {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
+}
+
+.two-col-grid > *,
+.hero-grid > *,
+.about-hero > *,
+.contact-grid > * {
+  min-width: 0;
 }
 
 /* ---------- Buttons ---------- */
@@ -320,14 +334,22 @@ img {
   border-color: var(--accent);
 }
 
+.mobile-phone-link {
+  display: none;
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 6px;
 }
 
 .menu-toggle span {
@@ -340,19 +362,22 @@ img {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
-  overflow: visible;
+  overflow-x: clip;
 }
 
 .hero-watermark {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 0;
   right: 0;
   text-align: center;
   transform: translateY(-50%);
-  font-size: clamp(68px, 19vw, 300px);
+  font-size: clamp(58px, 18.5vw, 290px);
   font-weight: 800;
   letter-spacing: 0.01em;
   color: transparent;
@@ -367,8 +392,8 @@ img {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  align-items: center;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: end;
   gap: 2rem;
 }
 
@@ -408,30 +433,15 @@ img {
   gap: 1.5rem;
 }
 
-.hero-portrait-wrap {
-  position: relative;
+.hero-side {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: flex-end;
-  padding-bottom: 2.25rem;
-}
-
-.hero-portrait {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-  object-fit: contain;
 }
 
 .availability-card {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  width: 255px;
-  padding: 0.9rem 1rem;
+  width: 280px;
+  padding: 1.1rem 1.2rem;
 }
 
 .availability-header {
@@ -574,13 +584,6 @@ img {
 }
 
 /* ---------- About Page ---------- */
-.about-hero {
-  display: grid;
-  grid-template-columns: 1.2fr 0.9fr;
-  align-items: center;
-  gap: 2.5rem;
-}
-
 .about-headline {
   font-size: clamp(1.9rem, 3.5vw, 2.8rem);
   line-height: 1.18;
@@ -593,52 +596,15 @@ img {
   font-size: 1rem;
 }
 
-.about-portrait-box {
-  position: relative;
+.toolkit-card {
+  padding: 1.5rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-.about-portrait {
-  max-width: 360px;
-  width: 100%;
-}
-
-.floating-chip {
-  position: absolute;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.85);
-  border: var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
-
-.accent-chip {
-  background: var(--text);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
-.chip-top-left {
-  top: 14%;
-  left: 0;
-}
-
-.chip-top-right {
-  top: 24%;
-  right: 0;
-}
-
-.chip-bottom-left {
-  bottom: 22%;
-  left: 4%;
-}
-
-.chip-bottom-right {
-  bottom: 10%;
-  right: 4%;
+.toolkit-card h3 {
+  font-size: 1.08rem;
 }
 
 /* ---------- Timeline ---------- */
@@ -864,30 +830,61 @@ img {
   will-change: transform;
 }
 
-/* ---------- Responsive (Tablet & Phone) ---------- */
+/* ---------- Responsive (Laptop, Tablet & Phone) ---------- */
+@media (max-width: 1100px) {
+  .hero-grid {
+    gap: 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1.1rem;
+  }
+}
+
 @media (max-width: 860px) {
-  .hero-grid,
-  .about-hero,
-  .contact-grid,
-  .two-col-grid {
+  .navbar {
+    padding: 0.65rem 1rem;
+  }
+
+  .nav-links {
+    gap: 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .phone-pill {
+    font-size: 0.8rem;
+    padding: 0.38rem 0.75rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-grid {
     grid-template-columns: 1fr;
   }
 
   .hero-watermark {
-    top: 64%;
-    font-size: clamp(62px, 18.5vw, 140px);
+    top: 42%;
+    font-size: clamp(54px, 16.5vw, 130px);
+  }
+
+  .hero-side {
+    justify-content: flex-start;
   }
 
   .availability-card {
-    position: static;
     width: 100%;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
   }
+}
 
-  .hero-portrait-wrap {
-    flex-direction: column;
-    align-items: center;
-    padding-bottom: 0;
+@media (max-width: 767px) {
+  .two-col-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
 
   .dark-section {
@@ -909,9 +906,10 @@ img {
     left: 4%;
     right: 4%;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 1.2rem;
-    background: rgba(255, 255, 255, 0.94);
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.9rem 1.1rem;
+    background: rgba(255, 255, 255, 0.96);
     border: var(--glass-border);
     border-radius: var(--radius);
     box-shadow: var(--glass-shadow);
@@ -920,5 +918,60 @@ img {
 
   .nav-links.open {
     display: flex;
+  }
+
+  .nav-links a,
+  .mobile-phone-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.25rem;
+    font-size: 1rem;
+  }
+
+  .mobile-phone-link {
+    margin-top: 0.25rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.08);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .btn-primary-pill,
+  .btn-text-link,
+  .btn-outline-light {
+    min-height: 44px;
+  }
+
+  .hero-watermark {
+    top: 38%;
+    font-size: clamp(52px, 16.5vw, 96px);
+  }
+
+  .contact-form {
+    padding: 1.35rem 1.35rem 2.25rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .footer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

@@ -1,4 +1,4 @@
-# Shabil Sheikh — Full-Stack Developer Portfolio
+# Shabil Sheikh · Full-Stack Developer Portfolio
 
 A clean, responsive full-stack portfolio built with **React (Vite)**, **Python FastAPI**, **SQLAlchemy**, **Pydantic**, and **PostgreSQL**.
 
